@@ -279,20 +279,27 @@ def generate_pdf(patient: Patient, output_path: str) -> None:
     y = margin_top - 18 * mm
     c.setFont(base_font, 9)
 
-    # Patient identity block, closer to the example form
+    # Patient identity block with visible labels
+    c.drawString(margin_x + 4 * mm, y, "Nume:")
     c.drawString(margin_x + 30 * mm, y, f"{patient.last_name}")
+    c.drawString(width / 2, y, "Prenume:")
     c.drawString(width / 2 + 20 * mm, y, f"{patient.first_name}")
     y -= 6 * mm
-    c.drawString(margin_x + 80 * mm, y, f"{patient.cnp}")
+    c.drawString(margin_x + 4 * mm, y, "CNP:")
+    c.drawString(margin_x + 25 * mm, y, f"{patient.cnp}")
     y -= 6 * mm
+    c.drawString(margin_x + 4 * mm, y, "Domiciliu:")
     c.drawString(margin_x + 30 * mm, y, f"{patient.address}")
     y -= 6 * mm
+    c.drawString(margin_x + 4 * mm, y, "Ocupație:")
     c.drawString(margin_x + 30 * mm, y, f"{patient.occupation}")
-    c.drawString(width / 2 + 20 * mm, y, f"{patient.workplace}")
+    c.drawString(width / 2, y, "Loc de muncă:")
+    c.drawString(width / 2 + 25 * mm, y, f"{patient.workplace}")
     y -= 8 * mm
 
     if patient.notes:
-        c.drawString(margin_x + 25 * mm, y, f"{patient.notes}")
+        c.drawString(margin_x + 4 * mm, y, "Note:")
+        c.drawString(margin_x + 20 * mm, y, f"{patient.notes}")
         y -= 8 * mm
 
     # Table header for consultations (structure similar to original form)
@@ -410,6 +417,8 @@ class App(tk.Tk):
         super().__init__()
         self.title("Fisa consultatii medicale - adulti")
         self.geometry("1100x600")
+        # Ensure the window cannot be shrunk so much that the patients list disappears
+        self.minsize(900, 550)
 
         self.repo = PatientRepository()
         self.current_patient: Optional[Patient] = None
@@ -419,7 +428,9 @@ class App(tk.Tk):
         self._load_patients()
 
     def _build_ui(self) -> None:
-        self.columnconfigure(0, weight=1)
+        # Two main columns: patients list on the left, tabs on the right.
+        # Give the left column a minimum width so it stays visible on smaller screens.
+        self.columnconfigure(0, weight=1, minsize=260)
         self.columnconfigure(1, weight=3)
         self.rowconfigure(0, weight=1)
 

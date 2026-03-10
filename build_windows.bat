@@ -20,6 +20,8 @@ REM Create dist\psyrec-medical-form\psyrec-medical-form.exe
   --name psyrec-medical-form ^
   --onefile ^
   --windowed ^
+  --add-data "DejaVuSans.ttf;." ^
+  --add-data "DejaVuSans-Bold.ttf;." ^
   app.py
 
 echo.
